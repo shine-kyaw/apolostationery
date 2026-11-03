@@ -23,7 +23,7 @@ export default {
   'product.buy_now_m': 'Buy now and go to checkout',
 
   'product.assure.delivery': '<b>Door-to-door delivery.</b> <span>Yangon in 3–5 days, Mandalay and Naypyitaw 3–6, other cities 5–12.</span>',
-  'product.assure.cod': '<b>Cash on delivery</b> <span>or prepaid banking (KBZPay and bank transfer).</span>',
+  'product.assure.cod': '<b>Cash on delivery</b> <span>at checkout. To pay first by KBZPay or bank transfer, <a href="{viber}">order on Viber</a>.</span>',
   'product.assure.guarantee': '<b>100% quality guarantee.</b> <span>Damaged or wrong? Request a return within 14 days.</span>',
   'product.assure.support': '<b>Free support.</b> <span>Order or ask by phone on</span> <a href="tel:{tel}">{phone}</a>',
 

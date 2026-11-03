@@ -9,6 +9,7 @@ import { ICON, CONTACT, stepper } from '../site/chrome.js';
 import { card } from '../site/card.js';
 import { photo, esc, money, shortTitle, related, colTitle, optName, optVal } from '../store/catalog.js';
 import { t, isMy } from '../i18n.js';
+import { SHOP_URL, VIBER_URL } from '../site/config.js';
 
 /* Option values the store uses for colour, so a pill can carry a dot of it. */
 const SWATCH = {
@@ -142,14 +143,14 @@ export function productHTML(p, v) {
         <div class="buy__row">
           <div class="step step--lg" id="qty" role="group" aria-label="${esc(t('product.qty'))}">${stepper(1, t('product.qty')).replace(/^<div[^>]*>|<\/div>$/g, '')}</div>
           <button type="button" class="btn btn--brand" id="add"${v.available ? '' : ' disabled'}>${v.available ? `${ICON.bag} ${t('product.add')}` : t('product.sold_out')}</button>
-          <a class="btn btn--ghost buy__now" data-now href="https://apolostationey.com/cart/${v.id}:1">${t('product.buy_now')}</a>
+          <a class="btn btn--ghost buy__now" data-now href="${SHOP_URL}/cart/${v.id}:1">${t('product.buy_now')}</a>
         </div>
       </div>
-      <a class="btn btn--ghost btn--block buy__now-m" data-now href="https://apolostationey.com/cart/${v.id}:1">${t('product.buy_now_m')}</a>
+      <a class="btn btn--ghost btn--block buy__now-m" data-now href="${SHOP_URL}/cart/${v.id}:1">${t('product.buy_now_m')}</a>
 
       <ul class="assure">
         <li>${ICON.truck}<div>${t('product.assure.delivery')}</div></li>
-        <li>${ICON.cash}<div>${t('product.assure.cod')}</div></li>
+        <li>${ICON.cash}<div>${t('product.assure.cod', { viber: VIBER_URL })}</div></li>
         <li>${ICON.shield}<div>${t('product.assure.guarantee')}</div></li>
         <li>${ICON.phone}<div>${t('product.assure.support', { tel: CONTACT.phone, phone: CONTACT.phoneLabel })}</div></li>
       </ul>

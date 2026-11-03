@@ -1107,3 +1107,28 @@ a.way:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
   .hdr__logo{padding:3px 0}
   .ftr__social a{width:44px;height:44px}
 }
+
+/* ==========================================================================
+   CHAT — Viber first (half of APOLO's orders), Messenger beside it. Fixed
+   to the corner on every page; the labels drop to icons on a phone, except
+   Viber's, which is the one we want people to find.
+   ========================================================================== */
+.chat{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:70;
+  display:flex;flex-direction:column;align-items:flex-end;gap:.55rem}
+.chat__b{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.15rem;border-radius:100px;
+  font-size:.78rem;font-weight:600;letter-spacing:.04em;text-decoration:none;color:#fff;
+  box-shadow:0 6px 18px rgba(22,21,26,.22);transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.chat__b svg{width:1.4em;height:1.4em;flex:none}
+.chat__b:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,21,26,.28)}
+.chat__b:active{transform:translateY(1px)}
+.chat__b--viber{background:#6F5DD8}
+.chat__b--msg{background:var(--ink)}
+@media (max-width:640px){
+  .chat__b--msg{width:48px;padding:0;justify-content:center}
+  .chat__b--msg span{display:none}
+  /* clear of the sticky Add-to-cart bar on a product page */
+  body:has(.buy__dock) .chat{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
+}
+/* the film's sound toggle sits in the same corner */
+body:has(.film) .chat{bottom:calc(4.6rem + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){.chat__b,.chat__b:hover{transition:none;transform:none}}

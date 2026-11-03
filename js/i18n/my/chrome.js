@@ -36,10 +36,13 @@ export default {
   'chrome.cart.each': 'တစ်ခုလျှင် {price}',
   'chrome.cart.qty_of': '{title} အရေအတွက်',
   'chrome.cart.subtotal': 'စုစုပေါင်း',
-  'chrome.cart.note': 'ပို့ဆောင်ခကို ငွေရှင်းသည့်အချိန်တွင် ပြပါမည်။ ပစ္စည်းရောက်မှ သို့မဟုတ် ဘဏ်မှ ငွေလွှဲ၍ ပေးချေနိုင်ပါသည်။',
+  'chrome.cart.note': 'ပို့ဆောင်ခကို ငွေရှင်းသည့်အချိန်တွင် ပြပါမည်။ ငွေရှင်းရာတွင် ပစ္စည်းရောက်မှ ငွေချေရပါမည်။ ကြိုတင်ငွေလွှဲလိုပါက Viber ဖြင့် မှာယူပါ။',
   'chrome.cart.checkout': 'ငွေရှင်းရန်',
   'chrome.cart.phone': 'သို့မဟုတ် ဖုန်းဖြင့် မှာယူရန်',
-  'chrome.cart.fine': 'မှာယူမှုကို APOLO ၏ ဆိုင် apolostationey.com တွင် အပြီးသတ်ရပါမည်။',
+  'chrome.cart.fine': 'မှာယူမှုကို APOLO ၏ ဆိုင် {shop} တွင် အပြီးသတ်ရပါမည်။',
+  'chat.viber': 'Viber ဖြင့် မှာယူရန်',
+  'chat.messenger': 'Messenger',
+  'chat.label': 'APOLO နှင့် စကားပြောရန်',
 
   /* ---- quantity stepper (cart and product page) ---- */
   'chrome.step.dec': 'လျှော့ရန်',

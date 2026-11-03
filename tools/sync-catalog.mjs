@@ -15,7 +15,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 
-const SHOP = 'https://apolostationey.com';
+import { SHOP_URL as SHOP } from '../js/site/config.js';
 const CDN  = 'https://cdn.shopify.com/s/files/1/0580/6443/7401/';
 const OUT  = new URL('../data/catalog.json', import.meta.url);
 const CROPS = new URL('../data/crops.json', import.meta.url);

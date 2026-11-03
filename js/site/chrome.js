@@ -11,6 +11,7 @@ import { catalog, money, photo, esc, search, shortTitle, priceLabel, variantImag
 import { cart } from '../store/cart.js';
 import { t, isMy } from '../i18n.js';
 import { langSwitch, wireLang } from './lang.js';
+import { SHOP_HOST, VIBER_URL, MESSENGER_URL } from './config.js';
 
 export const LOGO = '/img/apolo-logo.png';
 export const CONTACT = {
@@ -41,6 +42,8 @@ export const ICON = {
   mail:   '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>',
   fb:     '<svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>',
   ig:     '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" class="fill"/></svg>',
+  viber:  '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8L7 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M9.3 8h1.4l.6 1.7-.9.7a4 4 0 0 0 2 2l.7-.9 1.7.6v1.4"/></svg>',
+  msg:    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c4.7 0 8.5 3.3 8.5 7.6s-3.8 7.6-8.5 7.6c-.9 0-1.8-.1-2.6-.4L6 20.2v-3.1C4.5 15.8 3.5 13.6 3.5 11.1 3.5 6.8 7.3 3.5 12 3.5z"/><path d="m8.5 13.5 3-3.2 1.6 1.6 2.4-2.4"/></svg>',
   minus:  '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',
   plus:   '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>'
 };
@@ -205,10 +208,16 @@ function dialogsHTML() {
       </nav>
       <div class="drawer__foot">
         ${langSwitch('lang--block')}
+        <a class="btn btn--ghost btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
         <a class="btn btn--ghost btn--block" href="tel:${CONTACT.phone}">${ICON.phone} ${t('chrome.menu.call', { phone: CONTACT.phoneLabel })}</a>
       </div>
     </div>
   </dialog>
+
+  <div class="chat" role="group" aria-label="${t('chat.label')}">
+    <a class="chat__b chat__b--viber" href="${VIBER_URL}">${ICON.viber}<span>${t('chat.viber')}</span></a>
+    <a class="chat__b chat__b--msg" href="${MESSENGER_URL}" target="_blank" rel="noopener" aria-label="${t('chat.messenger')}">${ICON.msg}<span>${t('chat.messenger')}</span></a>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>`;
 }
@@ -407,8 +416,9 @@ function wireCart() {
       <div class="sum"><span>${t('chrome.cart.subtotal')}</span><b>${money(sub)}</b></div>
       <p class="sum__note">${t('chrome.cart.note')}</p>
       ${url ? `<a class="btn btn--brand btn--block" href="${url}">${t('chrome.cart.checkout')} ${ICON.arrow}</a>` : ''}
+      <a class="btn btn--ghost btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
       <a class="btn btn--ghost btn--block" href="tel:${CONTACT.phone}">${ICON.phone} ${t('chrome.cart.phone')}</a>
-      <p class="sum__fine">${t('chrome.cart.fine')}</p>`;
+      <p class="sum__fine">${t('chrome.cart.fine', { shop: SHOP_HOST })}</p>`;
   };
 
   body.addEventListener('click', e => {

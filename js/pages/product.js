@@ -10,6 +10,7 @@ import { wireQuickAdd } from '../site/card.js';
 import { wireRails } from '../site/rail.js';
 import { catalog, optVal } from '../store/catalog.js';
 import { cart } from '../store/cart.js';
+import { SHOP_URL as SHOP } from '../site/config.js';
 import { t } from '../i18n.js';
 import { productHTML, relatedHTML, crumbsHTML, missingHTML, stagePhoto, priceHTML, stockText, firstVariant, metaDescription } from '../views/product.js';
 
@@ -17,7 +18,6 @@ mountChrome();
 wireQuickAdd();
 
 const $ = (s, r = document) => r.querySelector(s);
-const SHOP = 'https://apolostationey.com';
 const key = decodeURIComponent(location.pathname.split('/')[2] || '');
 
 catalog().then(c => {

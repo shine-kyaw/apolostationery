@@ -81,7 +81,8 @@ export default {
   'info.contact.order.online': 'Order online',
   'info.contact.order.s1': 'Choose your products and add them to your cart.',
   'info.contact.order.s2': 'Press Checkout. You finish your order on APOLO’s store.',
-  'info.contact.order.s3': 'Pay when your order arrives, or pay first through your bank.',
-  'info.contact.order.phone': 'Order by phone',
-  'info.contact.order.phone.p': 'Call <a href="tel:+959777271999">09 777 271 999</a> or <a href="tel:+959777271888">09 777 271 888</a> and tell us what you need.'
+  'info.contact.order.s3': 'Pay when your order arrives.',
+  'info.contact.order.phone': 'Order by Viber or phone',
+  'info.contact.order.phone.p': 'Message us on <a href="viber://chat?number=%2B959777271999">Viber</a>, or call <a href="tel:+959777271999">09 777 271 999</a> or <a href="tel:+959777271888">09 777 271 888</a>, and tell us what you need. To pay first, send your KBZPay or bank transfer slip. We confirm your order once the payment is checked.',
+  'info.contact.viber.sub': 'Send your order or a question'
 };

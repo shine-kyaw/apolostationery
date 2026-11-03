@@ -12,14 +12,14 @@ const LOGO = '/img/apolo-logo.png';
 
 /* APOLO's own homepage campaign artwork, each pointed at what it advertises. */
 const CAMPAIGNS = [
-  { src: 'https://apolostationey.com/cdn/shop/files/Apolo1_copy.jpg?v=1716622025', href: '/shop', alt: () => t('home.camp.1.alt') },
-  { src: 'https://apolostationey.com/cdn/shop/files/WSL.jpg?v=1718168729',
+  { src: 'https://cdn.shopify.com/s/files/1/0580/6443/7401/files/Apolo1_copy.jpg?v=1716622025', href: '/shop', alt: () => t('home.camp.1.alt') },
+  { src: 'https://cdn.shopify.com/s/files/1/0580/6443/7401/files/WSL.jpg?v=1718168729',
     href: '/products/apolo-exercise-book-55-gsm-80-pages-single-line', alt: () => t('home.camp.2.alt') },
-  { src: 'https://apolostationey.com/cdn/shop/files/Apolo6_c7e3e1ed-9e93-4e82-b8b1-aa68ee7639a4.jpg?v=1716625436',
+  { src: 'https://cdn.shopify.com/s/files/1/0580/6443/7401/files/Apolo6_c7e3e1ed-9e93-4e82-b8b1-aa68ee7639a4.jpg?v=1716625436',
     href: '/collections/writing-instruments', alt: () => t('home.camp.3.alt') },
-  { src: 'https://apolostationey.com/cdn/shop/files/Banner01_copy_8c08478a-9a56-4abe-9e36-7c9b0db0fe39.jpg?v=1712202199',
+  { src: 'https://cdn.shopify.com/s/files/1/0580/6443/7401/files/Banner01_copy_8c08478a-9a56-4abe-9e36-7c9b0db0fe39.jpg?v=1712202199',
     href: '/products/apolo-note-book-70-gsm-80-pages-single-line', alt: () => t('home.camp.4.alt') },
-  { src: 'https://apolostationey.com/cdn/shop/files/Frame6_31224a9a-62a1-4344-8c9f-5df402a9231d.jpg?v=1679561427',
+  { src: 'https://cdn.shopify.com/s/files/1/0580/6443/7401/files/Frame6_31224a9a-62a1-4344-8c9f-5df402a9231d.jpg?v=1679561427',
     href: '/products/apolo-sticky-note', alt: () => t('home.camp.5.alt') }
 ];
 const sized = (src, w) => src + '&width=' + w;

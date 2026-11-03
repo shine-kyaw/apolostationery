@@ -11,7 +11,7 @@
    ========================================================================== */
 
 const KEY = 'apolo.cart.v1';
-const SHOP = 'https://apolostationey.com';
+import { SHOP_URL as SHOP } from '../site/config.js';
 const MAX_QTY = 99;
 
 let lines = read();

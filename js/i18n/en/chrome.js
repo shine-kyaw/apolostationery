@@ -39,10 +39,13 @@ export default {
   'chrome.cart.each': '{price} each',
   'chrome.cart.qty_of': 'Quantity of {title}',
   'chrome.cart.subtotal': 'Subtotal',
-  'chrome.cart.note': 'Delivery cost is shown at checkout. You can pay on arrival or by bank transfer.',
+  'chrome.cart.note': 'Delivery cost is shown at checkout, which is cash on delivery. To pay first by transfer, order on Viber.',
   'chrome.cart.checkout': 'Checkout',
   'chrome.cart.phone': 'Or order by phone',
-  'chrome.cart.fine': 'You will finish your order on APOLO’s store, apolostationey.com.',
+  'chrome.cart.fine': 'You will finish your order on APOLO’s store, {shop}.',
+  'chat.viber': 'Order on Viber',
+  'chat.messenger': 'Messenger',
+  'chat.label': 'Chat with APOLO',
 
   /* ---- quantity stepper (cart and product page) ---- */
   'chrome.step.dec': 'Decrease',
