@@ -12,6 +12,7 @@ import { cart } from '../store/cart.js';
 import { t, isMy } from '../i18n.js';
 import { langSwitch, wireLang } from './lang.js';
 import { SHOP_HOST, VIBER_URL, MESSENGER_URL } from './config.js';
+import { trackSource } from './attribution.js';
 
 export const LOGO = '/img/apolo-logo.png';
 export const CONTACT = {
@@ -57,6 +58,7 @@ export function mountChrome({ home = false } = {}) {
   document.body.insertAdjacentHTML('beforeend', dialogsHTML());
   catalog().then(c => { $('[data-cats-menu]').innerHTML = catsMenu(c); }).catch(() => {});
 
+  trackSource();
   wireLang();
   wireDialogs();
   wireMega();
