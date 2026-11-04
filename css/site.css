@@ -1132,3 +1132,17 @@ a.way:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
 /* the film's sound toggle sits in the same corner */
 body:has(.film) .chat{bottom:calc(4.6rem + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.chat__b,.chat__b:hover{transition:none;transform:none}}
+
+/* --- "How to order?" — opens on a click, never sits on the page --- */
+button.menu__link{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  font:inherit;font-weight:500;color:inherit;cursor:pointer}
+.guide{padding-bottom:1.5rem}
+.guide__lead{margin:.8rem 0 .4rem;color:var(--ink-soft)}
+.guide section{padding:1.3rem 0;border-bottom:1px solid var(--line);display:grid;gap:.8rem}
+.guide section:last-child{border-bottom:0}
+.guide h3{margin:0;font-size:1.05rem;font-weight:700}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g;display:grid;gap:.7rem}
+.guide li{counter-increment:g;position:relative;padding-left:2.1rem;font-size:.92rem;line-height:1.5}
+.guide li::before{content:counter(g);position:absolute;left:0;top:.05rem;width:1.5rem;height:1.5rem;border-radius:50%;
+  display:grid;place-items:center;font-size:.76rem;font-weight:700;background:var(--magenta-wash);color:var(--magenta-text)}
+.guide p{margin:0;font-size:.92rem}

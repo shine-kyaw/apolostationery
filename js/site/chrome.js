@@ -107,6 +107,7 @@ function headerHTML() {
       </div>
       <a href="/pages/terms-conditions">${esc(t('chrome.nav.delivery'))}</a>
       <a href="/pages/contact">${t('chrome.nav.contact')}</a>
+      <button type="button" class="hdr__catbtn" data-open="how">${t('how.nav')}</button>
     </nav>
     <div class="hdr__tools">
       <a class="hdr__call" href="tel:${CONTACT.phone}">${ICON.phone}<span><small>${t('chrome.hdr.support')}</small>${CONTACT.phoneLabel}</span></a>
@@ -205,11 +206,49 @@ function dialogsHTML() {
         <p class="menu__label">${t('chrome.menu.help')}</p>
         <a class="menu__link" href="/pages/terms-conditions">${esc(t('chrome.menu.delivery'))}</a>
         <a class="menu__link" href="/pages/contact">${esc(t('chrome.menu.contact'))}</a>
+        <button type="button" class="menu__link" data-open="how">${t('how.nav')}</button>
       </nav>
       <div class="drawer__foot">
         ${langSwitch('lang--block')}
         <a class="btn btn--ghost btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
         <a class="btn btn--ghost btn--block" href="tel:${CONTACT.phone}">${ICON.phone} ${t('chrome.menu.call', { phone: CONTACT.phoneLabel })}</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet-d sheet-d--side" id="howD" aria-labelledby="howTitle">
+    <div class="drawer">
+      <div class="drawer__head">
+        <h2 id="howTitle">${t('how.title')}</h2>
+        <button type="button" class="tool" data-close aria-label="${t('how.close')}">${ICON.close}</button>
+      </div>
+      <div class="drawer__body guide">
+        <p class="guide__lead">${t('how.lead')}</p>
+        <section>
+          <h3>${t('how.viber.h')}</h3>
+          <ol>
+            <li>${t('how.viber.s1')}</li>
+            <li>${t('how.viber.s2')}</li>
+            <li>${t('how.viber.s3')}</li>
+            <li>${t('how.viber.s4')}</li>
+          </ol>
+          <a class="btn btn--brand btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
+        </section>
+        <section>
+          <h3>${t('how.web.h')}</h3>
+          <ol>
+            <li>${t('how.web.s1')}</li>
+            <li>${t('how.web.s2')}</li>
+            <li>${t('how.web.s3')}</li>
+            <li>${t('how.web.s4')}</li>
+          </ol>
+          <a class="btn btn--ghost btn--block" href="/shop" data-close>${t('chrome.cart.empty.cta')}</a>
+        </section>
+        <section>
+          <h3>${t('how.phone.h')}</h3>
+          <p>${t('how.phone.p', { p1: CONTACT.phoneLabel, p2: CONTACT.phone2Label })}</p>
+          <a class="btn btn--ghost btn--block" href="tel:${CONTACT.phone}">${ICON.phone} ${t('chrome.menu.call', { phone: CONTACT.phoneLabel })}</a>
+        </section>
       </div>
     </div>
   </dialog>
@@ -224,7 +263,7 @@ function dialogsHTML() {
 
 /* ---------- dialogs ---------- */
 
-const DIALOGS = { search: 'searchD', cart: 'cartD', menu: 'menuD' };
+const DIALOGS = { search: 'searchD', cart: 'cartD', menu: 'menuD', how: 'howD' };
 
 export function openDialog(name) {
   const d = document.getElementById(DIALOGS[name]);
