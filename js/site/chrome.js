@@ -224,31 +224,7 @@ function dialogsHTML() {
       </div>
       <div class="drawer__body guide">
         <p class="guide__lead">${t('how.lead')}</p>
-        <section>
-          <h3>${t('how.viber.h')}</h3>
-          <ol>
-            <li>${t('how.viber.s1')}</li>
-            <li>${t('how.viber.s2')}</li>
-            <li>${t('how.viber.s3')}</li>
-            <li>${t('how.viber.s4')}</li>
-          </ol>
-          <a class="btn btn--brand btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
-        </section>
-        <section>
-          <h3>${t('how.web.h')}</h3>
-          <ol>
-            <li>${t('how.web.s1')}</li>
-            <li>${t('how.web.s2')}</li>
-            <li>${t('how.web.s3')}</li>
-            <li>${t('how.web.s4')}</li>
-          </ol>
-          <a class="btn btn--ghost btn--block" href="/shop" data-close>${t('chrome.cart.empty.cta')}</a>
-        </section>
-        <section>
-          <h3>${t('how.phone.h')}</h3>
-          <p>${t('how.phone.p', { p1: CONTACT.phoneLabel, p2: CONTACT.phone2Label })}</p>
-          <a class="btn btn--ghost btn--block" href="tel:${CONTACT.phone}">${ICON.phone} ${t('chrome.menu.call', { phone: CONTACT.phoneLabel })}</a>
-        </section>
+        ${guideSections()}
       </div>
     </div>
   </dialog>
@@ -261,6 +237,49 @@ function dialogsHTML() {
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>`;
 }
 
+/* The "How to order?" steps. Each one carries a small picture drawn from the
+   real controls (the Viber button, the search box, Add to cart, a chat), so
+   someone who has never used a shop site can match it to what is on screen.
+   The pictures are decoration: aria-hidden, the words carry the meaning. */
+function guideSections() {
+  const pic = (inner, cls = '') => `<div class="shot ${cls}" aria-hidden="true">${inner}</div>`;
+  const bars = '<i class="mk-bar"></i><i class="mk-bar mk-bar--s"></i>';
+  const tick = '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const steps = list => `<ol>${list.map(([text, shot]) => `<li>${text}${shot}</li>`).join('')}</ol>`;
+  const field = label => `<span class="mk-field"><small>${label}</small><i></i></span>`;
+
+  const viber = steps([
+    [t('how.viber.s1'), pic(`<span class="mk-btn mk-btn--viber mk-tap">${ICON.viber}${t('chat.viber')}</span>`, 'shot--c')],
+    [t('how.viber.s2'), pic(`<p class="mk-b mk-b--me">${t('how.ex.l1')}<br>${t('how.ex.l2')}<br>${t('how.ex.l3')}</p>`)],
+    [t('how.viber.s3'), pic(`<p class="mk-b mk-b--them"><small>APOLO</small>${bars}</p>`)],
+    [t('how.viber.s4'), pic(`<p class="mk-b mk-b--me mk-slip"><span class="mk-chk">${tick}</span>${t('how.ex.slip')}</p>`)]
+  ]);
+
+  const web = steps([
+    [t('how.web.s1'), pic(`<span class="mk-search">${ICON.search}${t('chrome.hdr.search_ph')}</span>`)],
+    [t('how.web.s2'), pic(`<div class="mk-card"><i class="mk-img"></i><div>${bars}<span class="mk-btn mk-btn--brand">${ICON.bag} ${t('product.add')}</span></div></div>`)],
+    [t('how.web.s3'), pic(`<span class="mk-cartic">${ICON.bag}<b>1</b></span><span class="mk-btn mk-btn--brand">${t('chrome.cart.checkout')} ${ICON.arrow}</span>`, 'shot--row')],
+    [t('how.web.s4'), pic(`${field(t('how.f.name'))}${field(t('how.f.phone'))}${field(t('how.f.address'))}${field(t('how.f.area'))}`, 'shot--form')]
+  ]);
+
+  return `
+        <section>
+          <h3>${t('how.viber.h')}</h3>
+          ${viber}
+          <a class="btn btn--brand btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
+        </section>
+        <section>
+          <h3>${t('how.web.h')}</h3>
+          ${web}
+          <a class="btn btn--ghost btn--block" href="/shop" data-close>${t('chrome.cart.empty.cta')}</a>
+        </section>
+        <section>
+          <h3>${t('how.phone.h')}</h3>
+          <p>${t('how.phone.p', { p1: CONTACT.phoneLabel, p2: CONTACT.phone2Label })}</p>
+          ${pic(`<span class="mk-phone">${ICON.phone}</span><span class="mk-nums"><b>${CONTACT.phoneLabel}</b><b>${CONTACT.phone2Label}</b></span>`, 'shot--row')}
+          <a class="btn btn--ghost btn--block" href="tel:${CONTACT.phone}">${ICON.phone} ${t('chrome.menu.call', { phone: CONTACT.phoneLabel })}</a>
+        </section>`;
+}
 /* ---------- dialogs ---------- */
 
 const DIALOGS = { search: 'searchD', cart: 'cartD', menu: 'menuD', how: 'howD' };
