@@ -266,14 +266,14 @@ function guideSections() {
 
   return `
         <section>
-          <h3>${t('how.viber.h')}</h3>
-          ${viber}
-          <a class="btn btn--brand btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
-        </section>
-        <section>
           <h3>${t('how.web.h')}</h3>
           ${web}
-          <a class="btn btn--ghost btn--block" href="/shop" data-close>${t('chrome.cart.empty.cta')}</a>
+          <a class="btn btn--brand btn--block" href="/shop" data-close>${t('chrome.cart.empty.cta')}</a>
+        </section>
+        <section>
+          <h3>${t('how.viber.h')}</h3>
+          ${viber}
+          <a class="btn btn--ghost btn--block" href="${VIBER_URL}">${ICON.viber} ${t('chat.viber')}</a>
         </section>
         <section>
           <h3>${t('how.phone.h')}</h3>
